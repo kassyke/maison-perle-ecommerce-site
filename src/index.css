@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+:root {
+  --background: 220 34% 6%;
+  --foreground: 35 28% 95%;
+  --primary: 41 42% 74%;
+  --primary-foreground: 220 34% 6%;
+  --muted-foreground: 35 12% 72%;
+  --border: 35 25% 92% / 0.14;
+  --card: 220 24% 10%;
+  --radius: 9999px;
+}
+
+body {
+  font-family: 'Manrope', sans-serif;
+  margin: 0;
+  padding: 0;
+  background: hsl(220, 34%, 6%);
+  color: hsl(35, 28%, 95%);
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+  .font-heading { font-family: 'Cormorant Garamond', serif; }
+  .font-body { font-family: 'Manrope', sans-serif; }
+
+  .museum-glass {
+    background: rgba(255,255,255,0.03);
+    backdrop-filter: blur(10px) saturate(120%);
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 12px 40px rgba(0,0,0,0.22);
+    position: relative;
+    overflow: hidden;
+  }
+  .museum-glass::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.04) 30%, rgba(255,255,255,0) 50%, rgba(255,255,255,0.04) 70%, rgba(255,255,255,0.12) 100%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .museum-glass-strong {
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(30px) saturate(140%);
+    border: 1px solid rgba(255,255,255,0.12);
+    box-shadow: inset 0 1px 1px rgba(255,255,255,0.12), 0 16px 48px rgba(0,0,0,0.3);
+    position: relative;
+    overflow: hidden;
+  }
+  .museum-glass-strong::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.06) 30%, rgba(255,255,255,0) 50%, rgba(255,255,255,0.06) 70%, rgba(255,255,255,0.18) 100%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+}
+
+@theme {
+  --font-heading: 'Cormorant Garamond', serif;
+  --font-body: 'Manrope', sans-serif;
+}
